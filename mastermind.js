@@ -1,4 +1,11 @@
-﻿const MM_COLORS = ['🔴','🟢','🔵','🟡','🟣','🟠'];
+﻿const MM_COLORS = [
+  {name:'Red', value:'#ef4444'},
+  {name:'Green', value:'#22c55e'},
+  {name:'Blue', value:'#3b82f6'},
+  {name:'Yellow', value:'#facc15'},
+  {name:'Purple', value:'#a855f7'},
+  {name:'Orange', value:'#f97316'}
+];
 const mmStatus = document.getElementById('mmStatus');
 const mmNewGameBtn = document.getElementById('mmNewGame');
 const mmDifficultyEl = document.getElementById('mmDifficulty');
@@ -17,14 +24,28 @@ let mmGameOver = false;
 let mmCodeSet = false;
 let mmCandidates = [];
 let mmLogs = JSON.parse(localStorage.getItem('mm_admin_logs')||'[]');
+const mmTimers = new Set();
+
+function mmSchedule(callback, delay) {
+  const timer = setTimeout(() => {
+    mmTimers.delete(timer);
+    callback();
+  }, delay);
+  mmTimers.add(timer);
+}
 
 function mmRenderColorPicker() {
   mmColorPickerEl.innerHTML = '';
   MM_COLORS.forEach(color => {
     const btn = document.createElement('button');
-    btn.textContent = color;
-    btn.style.padding = '10px 15px';
-    btn.style.fontSize = '20px';
+    btn.setAttribute('aria-label', `Choose ${color.name}`);
+    btn.title = color.name;
+    btn.style.width = '52px';
+    btn.style.height = '52px';
+    btn.style.padding = '0';
+    btn.style.borderRadius = '50%';
+    btn.style.border = '3px solid #e5e7eb';
+    btn.style.backgroundColor = color.value;
     btn.style.cursor = 'pointer';
     btn.addEventListener('click', () => {
       if(mmPlayerCode.length < 4) {
@@ -49,7 +70,9 @@ function mmRenderPlayerCode() {
   mmPlayerCodeEl.innerHTML = '';
   for(let i = 0; i < 4; i++) {
     const cell = document.createElement('div');
-    cell.textContent = mmPlayerCode[i] || '?';
+    const color = mmPlayerCode[i];
+    cell.textContent = color ? '' : '?';
+    cell.setAttribute('aria-label', color ? `${color.name} peg` : 'Empty code slot');
     cell.style.width = '40px';
     cell.style.height = '40px';
     cell.style.display = 'flex';
@@ -58,7 +81,8 @@ function mmRenderPlayerCode() {
     cell.style.fontSize = '24px';
     cell.style.border = '2px solid #333';
     cell.style.borderRadius = '4px';
-    cell.style.backgroundColor = '#1a1a1a';
+    cell.style.backgroundColor = color ? color.value : '#1a1a1a';
+    cell.style.borderRadius = '50%';
     mmPlayerCodeEl.appendChild(cell);
   }
   mmSetCodeBtn.disabled = mmPlayerCode.length !== 4;
@@ -109,7 +133,7 @@ function mmSetCode() {
   mmColorPickerEl.style.display = 'none';
   mmStatus.textContent = 'Code locked! AI is guessing...';
   mmLog('Player set code');
-  setTimeout(mmAiMakeGuess, 500);
+  mmSchedule(mmAiMakeGuess, 500);
 }
 
 function mmCheckGuess(guess) {
@@ -130,12 +154,12 @@ function mmAiMakeGuess() {
     for (let i = 0; i < 4; i++) guess.push(MM_COLORS[Math.floor(Math.random() * MM_COLORS.length)]);
   } else {
     if (mmGuesses.length === 0) {
-      guess = ['🔴', '🔴', '🟢', '🟢'];
+      guess = [MM_COLORS[0], MM_COLORS[0], MM_COLORS[1], MM_COLORS[1]];
     } else {
       if (mmCandidates.length === 0) {
         mmCandidates = mmGenerateCandidates();
       }
-      guess = mmCandidates[Math.floor(Math.random() * mmCandidates.length)] || ['🔴', '🟢', '🔵', '🟡'];
+      guess = mmCandidates[Math.floor(Math.random() * mmCandidates.length)] || MM_COLORS.slice(0, 4);
     }
   }
 
@@ -150,7 +174,26 @@ function mmAiMakeGuess() {
   }
 
   const guessDiv = document.createElement('div');
-  guessDiv.innerHTML = `<strong>Guess ${mmGuesses.length}:</strong> ${guess.join('')} | Correct: ${result.correct}, Wrong position: ${result.wrongPosition}`;
+  const label = document.createElement('strong');
+  label.textContent = `Guess ${mmGuesses.length}: `;
+  guessDiv.appendChild(label);
+  guess.forEach(color => {
+    const peg = document.createElement('span');
+    peg.setAttribute('aria-label', color.name);
+    peg.title = color.name;
+    peg.style.display = 'inline-block';
+    peg.style.width = '22px';
+    peg.style.height = '22px';
+    peg.style.marginRight = '4px';
+    peg.style.verticalAlign = 'middle';
+    peg.style.borderRadius = '50%';
+    peg.style.backgroundColor = color.value;
+    peg.style.border = '2px solid #e5e7eb';
+    guessDiv.appendChild(peg);
+  });
+  const feedback = document.createElement('span');
+  feedback.textContent = ` | Correct: ${result.correct}, Wrong position: ${result.wrongPosition}`;
+  guessDiv.appendChild(feedback);
   guessDiv.style.padding = '8px';
   guessDiv.style.borderBottom = '1px solid #333';
   mmGuessHistoryEl.appendChild(guessDiv);
@@ -164,18 +207,20 @@ function mmAiMakeGuess() {
     mmLog('AI guessed code');
     localStorage.setItem('mm_scores', JSON.stringify({player: mmPlayerScore, ai: mmAiScore}));
   } else if (mmGuesses.length >= 12) {
-    mmStatus.textContent = 'AI failed! Your code was: ' + mmPlayerCode.join('');
+    mmStatus.textContent = 'AI failed! Your code was: ' + mmPlayerCode.map(color => color.name).join(', ');
     mmGameOver = true;
     mmPlayerScore++;
     mmPlayerScoreEl.textContent = mmPlayerScore;
     mmLog('AI failed to guess');
     localStorage.setItem('mm_scores', JSON.stringify({player: mmPlayerScore, ai: mmAiScore}));
   } else {
-    setTimeout(mmAiMakeGuess, 800);
+    mmSchedule(mmAiMakeGuess, 800);
   }
 }
 
 function mmNew() {
+  mmTimers.forEach(clearTimeout);
+  mmTimers.clear();
   mmPlayerCode = [];
   mmGuesses = [];
   mmCandidates = mmGenerateCandidates();
