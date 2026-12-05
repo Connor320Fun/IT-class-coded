@@ -315,6 +315,12 @@ h1 {
   color: #fff;
   background: rgba(148, 163, 184, 0.14);
 }
+.nav.game-nav .nav-home-link {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  font-weight: 750;
+}
+.nav.game-nav .nav-home-link:hover { background: linear-gradient(135deg, #3b82f6, #6366f1); }
 
 /* Ensure content is not hidden under fixed nav */
 body { padding-top: 76px; }
@@ -557,8 +563,6 @@ body { padding-top: 76px; }
 .mini-game-intro { margin-bottom: 24px; text-align: center; }
 .mini-game-intro h1 { margin-bottom: 8px; font-size: clamp(30px, 5vw, 42px); }
 .mini-game-intro p { color: #9ca3af; line-height: 1.6; }
-.back-to-arcade { display: inline-block; margin-bottom: 18px; color: #a5b4fc; font-size: 14px; text-decoration: none; }
-.back-to-arcade:hover { color: #fff; }
 .mini-game-panel {
   padding: clamp(18px, 4vw, 32px);
   border: 1px solid rgba(148, 163, 184, 0.15);
