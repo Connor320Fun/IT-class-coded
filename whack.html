@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Whack-a-Mole | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html">Arcade</a>
+    <a href="tictactoe.html">Tic-Tac-Toe</a>
+    <a href="reaction.html">Reaction Time</a>
+    <a href="whack.html">Whack-a-Mole</a>
+    <a href="number.html">Number Guess</a>
+  </nav>
+  <main class="app mini-game-app">
+    <a class="back-to-arcade" href="index.html">← Back to all games</a>
+    <header class="mini-game-intro">
+      <h1>Whack-a-Mole</h1>
+      <p>Tap the mole when it pops up. You have 20 seconds to score as many hits as you can.</p>
+    </header>
+    <section class="mini-game-panel" aria-label="Whack-a-Mole game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Score</span><strong id="whackScore">0</strong></div>
+        <div class="game-stat"><span>Time left</span><strong id="whackTime">20</strong></div>
+        <div class="game-stat"><span>Best</span><strong id="whackBest">0</strong></div>
+      </div>
+      <p class="game-message" id="whackStatus" aria-live="polite">Press start when you're ready.</p>
+      <div class="whack-grid" id="whackGrid" aria-label="Mole holes"></div>
+      <div style="text-align:center">
+        <button class="game-action" id="whackStart" type="button">Start game</button>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="whack.js"></script>
+</body>
+</html>

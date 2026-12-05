@@ -4,6 +4,8 @@
   const authEl = document.getElementById('ownerAuth');
   const contents = document.getElementById('ownerContents');
   const output = document.getElementById('ownerOutput');
+  const broadcastInput = document.getElementById('ownerBroadcastText');
+  broadcastInput.value = localStorage.getItem('owner_broadcast') || '';
 
   function show(msg){
     output.textContent = msg;
@@ -36,6 +38,9 @@
     const v = document.getElementById('ownerPassword').value || '';
     if(v === OWNER_CODE){ unlockUI(); }
     else { show('Invalid owner code'); }
+  });
+  document.getElementById('ownerPassword').addEventListener('keydown', event=>{
+    if(event.key === 'Enter') document.getElementById('ownerUnlock').click();
   });
 
   // actions
@@ -75,10 +80,17 @@
     localStorage.setItem('owner_broadcast', txt);
     show('Broadcast saved');
   });
-  document.getElementById('ownerClearBroadcast').addEventListener('click', ()=>{ localStorage.removeItem('owner_broadcast'); show('Broadcast cleared'); });
+  document.getElementById('ownerClearBroadcast').addEventListener('click', ()=>{
+    localStorage.removeItem('owner_broadcast');
+    broadcastInput.value = '';
+    show('Broadcast cleared');
+  });
 
   document.getElementById('ownerSetBroadcast').addEventListener('click', ()=>{ const b = localStorage.getItem('owner_broadcast') || ''; show('Broadcast: '+b); });
 
-  document.getElementById('ownerLock').addEventListener('click', ()=>{ lockUI(); });
+  document.getElementById('ownerLock').addEventListener('click', ()=>{
+    lockUI();
+    document.getElementById('ownerPassword').focus();
+  });
 })();
 

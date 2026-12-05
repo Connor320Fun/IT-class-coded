@@ -1,160 +1,127 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Tic-Tac-Toe vs AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Pixel Arcade V5 | Pick a game</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html">Tic-Tac-Toe</a>
-    <a href="connect.html">Connect Four</a>
-    <a href="battleship.html">Battleship</a>
-    <a href="hangman.html">Hangman</a>
-    <a href="checkers.html">Checkers</a>
-    <a href="chess.html">Chess</a>
-    <a href="minesweeper.html">Minesweeper</a>
-    <a href="snake.html">Snake</a>
-    <a href="mastermind.html">Mastermind</a>
-    <a href="rps.html">Rock Paper Scissors</a>
-    <a href="2048.html">2048</a>
-    <a href="pong.html">Pong</a>
-    <a href="blackjack.html">Blackjack</a>
-    <a href="memory.html">Memory Match</a>
-    <a href="wordle.html">Wordle</a>
+  <nav class="nav arcade-nav" aria-label="Main navigation">
+    <a class="nav-brand" href="index.html"><span>Pixel Arcade</span><span class="version-tag">V5</span></a>
+    <a href="#gameLibrary">All games</a>
+    <a href="tictactoe.html">Tic-Tac-Toe</a>
+    <a href="reaction.html">Reaction Time</a>
+    <a href="whack.html">Whack-a-Mole</a>
+    <a href="number.html">Number Guess</a>
     <a href="owner.html">Owner</a>
   </nav>
-  <div class="app">
-    <h1>Tic-Tac-Toe vs AI</h1>
 
-    <div class="controls">
-      <label for="difficulty">Difficulty:</label>
-      <select id="difficulty">
-        <option value="1">Level 1 - Random</option>
-        <option value="2">Level 2 - Easy</option>
-        <option value="3">Level 3 - Medium</option>
-        <option value="4">Level 4 - Hard</option>
-        <option value="5">Level 5 - Impossible</option>
-      </select>
-      <button id="resetScores">Reset Scores</button>
-    </div>
-    <div id="ownerPanel" class="admin-panel hidden">
-      <h2>Owner Panel</h2>
-      <div id="ownerAuth">
-        <label for="ownerPassword">Enter owner code:</label>
-        <input id="ownerPassword" type="password" placeholder="owner code" />
-        <button id="ownerUnlock">Unlock</button>
+  <main class="arcade-home">
+    <section class="arcade-hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT QUICK BREAK</p>
+        <h1>Welcome to your<br /><span>Pixel Arcade</span></h1>
+        <p class="hero-description">Classic favorites, quick challenges, and brain teasers — all in one place. Pick a game and jump right in.</p>
+        <a class="hero-cta" href="#gameLibrary">Explore the games <span aria-hidden="true">↓</span></a>
       </div>
-      <div id="ownerContents" class="locked hidden">
-        <h3>Owner Controls</h3>
-        <div>
-          <button id="ownerToggleAI">Toggle AI (enable/disable)</button>
-          <button id="ownerViewLS">View LocalStorage</button>
-          <button id="ownerKillSwitch">Kill Switch (clear all storage)</button>
-        </div>
-        <div>
-          <label>Set state (JSON):</label>
-          <textarea id="ownerStateInput" rows="6" style="width:100%"></textarea>
-          <button id="ownerSetState">Apply State</button>
-        </div>
-        <h3>LocalStorage</h3>
-        <div id="ownerLocalStorage" style="max-height:200px;overflow:auto;background:#111;color:#eee;padding:8px;"></div>
-        <button id="ownerClose">Lock</button>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-tile tile-one">XO</div>
+        <div class="art-tile tile-two">2048</div>
+        <div class="art-tile tile-three">♟</div>
+        <div class="art-tile tile-four">?</div>
+        <div class="art-spark spark-one">✦</div>
+        <div class="art-spark spark-two">✦</div>
       </div>
-    </div>
+    </section>
 
-    <div class="scoreboard">
-      <div>Player (X): <span id="playerScore">0</span></div>
-      <div>AI (O): <span id="aiScore">0</span></div>
-      <div>Draws: <span id="drawScore">0</span></div>
-    </div>
-
-    <div id="status" class="status">Your turn (X)</div>
-
-    <div class="board" id="board">
-      <!-- 9 cells -->
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
-    </div>
-
-    <button id="newGame" class="new-game">New Game</button>
-
-    <!-- ADMIN BUTTON + PANEL -->
-    <button id="adminBtn" class="admin-btn">Admin Panel</button>
-    <!-- OWNER BUTTON + PANEL -->
-    <button id="ownerBtn" class="owner-btn">Owner Panel</button>
-
-    <div id="adminPanel" class="admin-panel hidden">
-      <h2>Admin Panel</h2>
-
-      <div id="adminAuth">
-        <label for="adminPassword">Enter code:</label>
-        <input id="adminPassword" type="password" placeholder="****" />
-        <button id="adminUnlock">Unlock</button>
+    <section class="game-library" id="gameLibrary" aria-labelledby="libraryTitle">
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2 id="libraryTitle">Find your next game</h2>
+        </div>
+        <span class="game-count" id="gameCount">18 games</span>
       </div>
 
-      <div id="adminContents" class="locked hidden">
-        <label>Set Difficulty:</label>
-        <select id="adminDifficulty">
-          <option value="1">Level 1</option>
-          <option value="2">Level 2</option>
-          <option value="3">Level 3</option>
-          <option value="4">Level 4</option>
-          <option value="5">Level 5</option>
-        </select>
-
-        <label>Starting Player:</label>
-        <select id="adminStarter">
-          <option value="X">Player (X)</option>
-          <option value="O">AI (O)</option>
-        </select>
-
-        <div>
-          <button id="forceAiWin">Force AI Win</button>
-          <button id="forcePlayerWin">Force Player Win</button>
-          <button id="forceDraw">Force Draw</button>
+      <div class="library-tools">
+        <label class="game-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="gameSearch" type="search" aria-label="Search games" placeholder="Search games..." autocomplete="off" />
+        </label>
+        <div class="game-filters" role="group" aria-label="Filter games by category">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All games</button>
+          <button type="button" class="filter-chip" data-filter="arcade" aria-pressed="false">Arcade</button>
+          <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">Puzzle</button>
+          <button type="button" class="filter-chip" data-filter="strategy" aria-pressed="false">Strategy</button>
+          <button type="button" class="filter-chip" data-filter="cards" aria-pressed="false">Card games</button>
         </div>
-
-        <div>
-          <button id="clearBoard">Clear Board</button>
-          <button id="clearScores">Clear Scores</button>
-          <button id="resetLocalStorage">Reset LocalStorage</button>
-        </div>
-
-        <div>
-          <button id="exportState">Export State</button>
-          <input id="importFile" type="file" accept="application/json" />
-        </div>
-
-        <div>
-          <button id="clearLogs">Clear Logs</button>
-          <button id="exportLogs">Export Logs</button>
-        </div>
-
-        <h3>Live Stats</h3>
-        <div id="liveStats">
-          <div id="liveBoard" class="live-board"></div>
-          <div id="liveScores" class="live-scores"></div>
-        </div>
-
-        <h3>Admin Logs</h3>
-        <div id="adminLogs" class="admin-logs"></div>
-
-        <button id="resetGame">Reset Game</button>
-        <button id="closeAdmin">Lock</button>
       </div>
-    </div>
-  </div>
 
+      <div class="game-grid" id="gameGrid">
+        <a class="game-card" href="tictactoe.html" data-category="strategy" data-name="tic tac toe">
+          <span class="game-icon icon-blue">XO</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Tic-Tac-Toe</strong><span>Can you outsmart the AI?</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="connect.html" data-category="strategy" data-name="connect four">
+          <span class="game-icon icon-orange">4</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Connect Four</strong><span>Line up four to win.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="battleship.html" data-category="strategy" data-name="battleship">
+          <span class="game-icon icon-cyan">≋</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Battleship</strong><span>Find the hidden fleet.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="checkers.html" data-category="strategy" data-name="checkers">
+          <span class="game-icon icon-red">◉</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Checkers</strong><span>Plan your jumps carefully.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="chess.html" data-category="strategy" data-name="chess">
+          <span class="game-icon icon-violet">♟</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Chess</strong><span>Make your next move count.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="mastermind.html" data-category="strategy" data-name="mastermind">
+          <span class="game-icon icon-pink">●</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Mastermind</strong><span>Crack the secret color code.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="hangman.html" data-category="puzzle" data-name="hangman">
+          <span class="game-icon icon-yellow">Aa</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Hangman</strong><span>Guess the word, one letter at a time.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="minesweeper.html" data-category="puzzle" data-name="minesweeper">
+          <span class="game-icon icon-orange">!</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Minesweeper</strong><span>Clear the board without a boom.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="2048.html" data-category="puzzle" data-name="2048">
+          <span class="game-icon icon-violet">2048</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>2048</strong><span>Merge tiles to reach the big one.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="memory.html" data-category="puzzle" data-name="memory match">
+          <span class="game-icon icon-cyan">◇</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Memory Match</strong><span>Flip cards and find every pair.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="wordle.html" data-category="puzzle" data-name="wordle">
+          <span class="game-icon icon-green">W</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Wordle</strong><span>Find the hidden word in six tries.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="number.html" data-category="puzzle" data-name="number guess">
+          <span class="game-icon icon-blue">?</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Number Guess</strong><span>Use the hints to find the number.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="snake.html" data-category="arcade" data-name="snake">
+          <span class="game-icon icon-green">↗</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Snake</strong><span>Grow longer. Avoid yourself.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="pong.html" data-category="arcade" data-name="pong">
+          <span class="game-icon icon-blue">↔</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Pong</strong><span>A timeless paddle showdown.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="rps.html" data-category="arcade" data-name="rock paper scissors">
+          <span class="game-icon icon-red">✂</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Rock Paper Scissors</strong><span>Make your move against the AI.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="reaction.html" data-category="arcade" data-name="reaction time">
+          <span class="game-icon icon-yellow">!</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Reaction Time</strong><span>How fast can you hit the signal?</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="whack.html" data-category="arcade" data-name="whack a mole">
+          <span class="game-icon icon-orange">●</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Whack-a-Mole</strong><span>Catch as many as you can.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="blackjack.html" data-category="cards" data-name="blackjack">
+          <span class="game-icon icon-green">21</span><span class="game-card-copy"><span class="game-category">CARD GAME</span><strong>Blackjack</strong><span>Get close to 21 without going over.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="empty-games hidden" id="emptyGames">No games match that search. Try another title.</p>
+    </section>
+    <footer class="arcade-footer">Pixel Arcade · V5 · Pick a favorite and play again.</footer>
+  </main>
   <script src="auth.js"></script>
-  <script src="script.js"></script>
+  <script src="arcade.js"></script>
 </body>
 </html>
-

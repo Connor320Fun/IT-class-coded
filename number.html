@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Guess | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html">Arcade</a>
+    <a href="tictactoe.html">Tic-Tac-Toe</a>
+    <a href="reaction.html">Reaction Time</a>
+    <a href="whack.html">Whack-a-Mole</a>
+    <a href="number.html">Number Guess</a>
+  </nav>
+  <main class="app mini-game-app">
+    <a class="back-to-arcade" href="index.html">← Back to all games</a>
+    <header class="mini-game-intro">
+      <h1>Number Guess</h1>
+      <p>I'm thinking of a number from 1 to 100. Use the hints to find it in as few guesses as possible.</p>
+    </header>
+    <section class="mini-game-panel" aria-label="Number guessing game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Guesses</span><strong id="numberAttempts">0</strong></div>
+        <div class="game-stat"><span>Best</span><strong id="numberBest">—</strong></div>
+      </div>
+      <p class="game-message" id="numberStatus" aria-live="polite">Enter a number from 1 to 100.</p>
+      <form class="number-form" id="numberForm" novalidate>
+        <label class="sr-only" for="numberInput">Your guess from 1 to 100</label>
+        <input id="numberInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="1–100" required />
+        <button class="game-action" type="submit">Guess</button>
+      </form>
+      <div style="margin-top:16px;text-align:center">
+        <button class="filter-chip" id="numberNewGame" type="button">New number</button>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="number.js"></script>
+</body>
+</html>

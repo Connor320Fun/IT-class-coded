@@ -2,17 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Owner Control Panel</title>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .owner-area{max-width:900px;margin:12px auto}
-    .owner-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-    .owner-output{background:#111;color:#eee;padding:8px;border:1px solid #333;max-height:300px;overflow:auto}
-  </style>
 </head>
 <body>
   <nav class="nav">
-    <a href="index.html">Tic-Tac-Toe</a>
+    <a href="index.html">Arcade</a>
     <a href="connect.html">Connect Four</a>
     <a href="battleship.html">Battleship</a>
     <a href="hangman.html">Hangman</a>
@@ -29,16 +25,25 @@
     <a href="owner.html">Owner</a>
   </nav>
 
-  <div class="app owner-area">
-    <h1>Owner Control Panel</h1>
+  <main class="app owner-area">
+    <header class="owner-heading">
+      <p class="owner-kicker">PIXEL ARCADE · V5 CONTROL CENTER</p>
+      <h1>Owner Control Panel</h1>
+      <p>Manage local site tools, saved data, and the player broadcast.</p>
+    </header>
 
-    <div id="ownerAuth">
-      <label>Enter owner code:</label>
-      <input id="ownerPassword" type="password" placeholder="owner code" />
-      <button id="ownerUnlock">Unlock</button>
-    </div>
+    <section id="ownerAuth" class="owner-auth-card" aria-labelledby="ownerAuthTitle">
+      <h2 id="ownerAuthTitle">Unlock owner tools</h2>
+      <p>Enter your owner code to continue.</p>
+      <div class="owner-auth-row">
+        <label for="ownerPassword">Owner code</label>
+        <input id="ownerPassword" type="password" placeholder="Enter owner code" autocomplete="current-password" />
+        <button id="ownerUnlock" class="game-action" type="button">Unlock tools</button>
+      </div>
+    </section>
 
-    <div id="ownerContents" class="locked hidden">
+    <section id="ownerContents" class="owner-tools locked hidden" aria-label="Owner tools">
+      <h2 class="owner-tools-title">Site controls</h2>
       <h3>Owner Actions</h3>
       <div class="owner-actions">
         <button id="ownerReload">Reload App</button>
@@ -50,21 +55,22 @@
       </div>
 
       <h3>Owner Output</h3>
-      <div id="ownerOutput" class="owner-output">No output yet.</div>
+      <output id="ownerOutput" class="owner-output" aria-live="polite">No output yet.</output>
 
       <h3>Utilities</h3>
-      <div>
-        <label>Broadcast message (stored key owner_broadcast):</label>
-        <input id="ownerBroadcastText" style="width:60%" />
-        <button id="ownerSaveBroadcast">Save</button>
-        <button id="ownerClearBroadcast">Clear</button>
+      <div class="owner-broadcast">
+        <label for="ownerBroadcastText">Broadcast message</label>
+        <p>Saved locally in this browser as <code>owner_broadcast</code>.</p>
+        <input id="ownerBroadcastText" />
+        <button id="ownerSaveBroadcast">Save broadcast</button>
+        <button id="ownerClearBroadcast">Clear broadcast</button>
       </div>
 
-      <div style="margin-top:12px">
-        <button id="ownerLock">Lock</button>
+      <div class="owner-lock-row">
+        <button id="ownerLock" type="button">Lock owner tools</button>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script src="auth.js"></script>
   <script src="owner.js"></script>
