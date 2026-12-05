@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetris | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Tetris</h1>
+      <p>Move and rotate falling blocks to complete rows. Use the buttons or arrow keys.</p>
+    </header>
+    <section class="mini-game-panel" aria-label="Tetris game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Score</span><strong id="tetrisScore">0</strong></div>
+        <div class="game-stat"><span>Lines</span><strong id="tetrisLines">0</strong></div>
+        <div class="game-stat"><span>Best</span><strong id="tetrisBest">0</strong></div>
+      </div>
+      <p class="game-message" id="tetrisStatus" aria-live="polite">Press Start to play.</p>
+      <div class="tetris-layout">
+        <div class="tetris-board" id="tetrisBoard" role="grid" aria-label="Tetris board"></div>
+        <aside class="tetris-side">
+          <h2>Next block</h2>
+          <div class="tetris-next" id="tetrisNext" aria-label="Next block preview"></div>
+          <button class="game-action" id="tetrisStart" type="button">Start game</button>
+          <button class="filter-chip" id="tetrisPause" type="button" disabled>Pause</button>
+        </aside>
+      </div>
+      <div class="tetris-controls" aria-label="Tetris controls">
+        <button type="button" data-tetris-action="left" aria-label="Move left">←</button>
+        <button type="button" data-tetris-action="rotate" aria-label="Rotate block">↻</button>
+        <button type="button" data-tetris-action="right" aria-label="Move right">→</button>
+        <button type="button" data-tetris-action="down" aria-label="Move down">↓</button>
+        <button type="button" data-tetris-action="drop">Hard drop</button>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="tetris.js"></script>
+</body>
+</html>

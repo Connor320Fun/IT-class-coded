@@ -1062,3 +1062,235 @@ body.no-user .nav {
   .owner-broadcast label,
   .owner-broadcast p { grid-column: auto; }
 }
+
+.tetris-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(130px, 170px);
+  justify-content: center;
+  align-items: start;
+  gap: 18px;
+}
+.tetris-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  width: min(100%, 290px);
+  aspect-ratio: 1 / 2;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: #080e19;
+}
+.tetris-cell { min-width: 0; min-height: 0; border: 1px solid rgba(148,163,184,.08); border-radius: 3px; background: #111827; }
+.tetris-cell.piece-i { background: #22d3ee; }
+.tetris-cell.piece-j { background: #3b82f6; }
+.tetris-cell.piece-l { background: #f97316; }
+.tetris-cell.piece-o { background: #facc15; }
+.tetris-cell.piece-s { background: #4ade80; }
+.tetris-cell.piece-t { background: #a78bfa; }
+.tetris-cell.piece-z { background: #fb7185; }
+.tetris-side { display: grid; gap: 12px; }
+.tetris-side h2,
+.wordsearch-list h2 { margin: 0; color: #cbd5e1; font-size: 15px; }
+.tetris-next {
+  display: grid;
+  grid-template-columns: repeat(4, 22px);
+  grid-template-rows: repeat(4, 22px);
+  gap: 3px;
+  padding: 9px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #080e19;
+}
+.tetris-next-cell { border-radius: 3px; background: transparent; }
+.tetris-next-cell.piece-i { background: #22d3ee; }
+.tetris-next-cell.piece-j { background: #3b82f6; }
+.tetris-next-cell.piece-l { background: #f97316; }
+.tetris-next-cell.piece-o { background: #facc15; }
+.tetris-next-cell.piece-s { background: #4ade80; }
+.tetris-next-cell.piece-t { background: #a78bfa; }
+.tetris-next-cell.piece-z { background: #fb7185; }
+.tetris-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 8px;
+  max-width: 380px;
+  margin: 18px auto 0;
+}
+.tetris-controls button,
+.sudoku-keypad button {
+  min-height: 42px;
+  border: 1px solid #3b4b66;
+  border-radius: 10px;
+  color: #f8fafc;
+  background: #273449;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tetris-controls button:hover,
+.sudoku-keypad button:hover { background: #35445e; }
+.tetris-controls [data-tetris-action="drop"] { grid-column: 1 / -1; }
+
+.breakout-canvas,
+.flappy-canvas {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #475569;
+  border-radius: 14px;
+  background: #080e19;
+  touch-action: none;
+}
+.breakout-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.breakout-panel { text-align: center; }
+.flappy-panel { display: grid; justify-items: center; }
+.flappy-canvas { width: min(100%, 360px); }
+.flappy-panel > .game-action { margin-top: 14px; }
+
+.solitaire-app { max-width: 980px; }
+.solitaire-top,
+.solitaire-tableau {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(58px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.solitaire-top { margin-bottom: 18px; }
+.solitaire-pile {
+  position: relative;
+  min-height: 120px;
+  border: 1px dashed rgba(148,163,184,.28);
+  border-radius: 10px;
+  background: rgba(15,23,42,.35);
+}
+.solitaire-tableau .solitaire-pile { min-height: 350px; }
+.solitaire-spacer { min-height: 1px; }
+.solitaire-card {
+  position: absolute;
+  z-index: calc(1 + var(--card-index, 0));
+  top: calc(4px + var(--card-index, 0) * 22px);
+  left: 50%;
+  width: min(calc(100% - 6px), 72px);
+  aspect-ratio: 0.7;
+  transform: translateX(-50%);
+  padding: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #111827;
+  background: #f8fafc;
+  font-size: clamp(12px, 2vw, 18px);
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+}
+.solitaire-card.red { color: #dc2626; }
+.solitaire-card.face-down { border-color: #93c5fd; color: #dbeafe; background: repeating-linear-gradient(45deg, #1d4ed8, #1d4ed8 5px, #1e40af 5px, #1e40af 10px); }
+.solitaire-card.selected { outline: 3px solid #facc15; outline-offset: 1px; }
+.solitaire-card:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 1px; }
+.solitaire-pile > .solitaire-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  font-size: 22px;
+  pointer-events: none;
+}
+.solitaire-pile > .solitaire-stock-empty {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color: #94a3b8;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.solitaire-app .mini-game-panel { overflow-x: auto; }
+
+.sudoku-panel { display: grid; justify-items: center; }
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  width: min(100%, 460px);
+  border: 3px solid #94a3b8;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #080e19;
+}
+.sudoku-cell {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #475569;
+  border-radius: 0;
+  color: #e0e7ff;
+  background: #111827;
+  font-family: inherit;
+  font-size: clamp(14px, 4vw, 24px);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  caret-color: transparent;
+}
+.sudoku-cell.given { color: #f8fafc; background: #1e293b; }
+.sudoku-cell.peer { background: #1e3a5f; }
+.sudoku-cell.selected { outline: 2px solid #818cf8; outline-offset: -2px; background: #312e81; }
+.sudoku-cell.conflict,
+.sudoku-cell.incorrect { color: #fecaca; background: #7f1d1d; }
+.sudoku-cell.box-right { border-right: 3px solid #94a3b8; }
+.sudoku-cell.box-bottom { border-bottom: 3px solid #94a3b8; }
+.sudoku-keypad { display: grid; grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 7px; width: min(100%, 460px); margin-top: 14px; }
+.sudoku-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.wordsearch-layout { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: start; gap: 18px; }
+.wordsearch-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  width: min(100%, 480px);
+  gap: 3px;
+  margin: 0 auto;
+}
+.wordsearch-cell {
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #f8fafc;
+  background: #172033;
+  font-size: clamp(11px, 2.5vw, 18px);
+  font-weight: 800;
+  cursor: pointer;
+}
+.wordsearch-cell:hover,
+.wordsearch-cell.selected { border-color: #a5b4fc; background: #3730a3; }
+.wordsearch-cell.found { border-color: #34d399; color: #052e16; background: #6ee7b7; }
+.wordsearch-list { display: grid; gap: 10px; }
+.wordsearch-list ul { display: grid; gap: 6px; margin: 0; padding-left: 20px; color: #cbd5e1; }
+.wordsearch-list li.found { color: #6ee7b7; text-decoration: line-through; }
+
+@media (max-width: 620px) {
+  .tetris-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .tetris-side { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 290px); align-items: center; }
+  .tetris-side h2 { grid-column: 1 / -1; }
+  .tetris-next { grid-row: span 2; }
+  .solitaire-top,
+  .solitaire-tableau { min-width: 540px; }
+  .wordsearch-layout { grid-template-columns: 1fr; }
+  .wordsearch-list { grid-template-columns: 1fr; }
+  .wordsearch-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .tetris-board { width: min(100%, 260px); }
+  .tetris-controls { grid-template-columns: repeat(3, minmax(54px, 1fr)); }
+  .sudoku-keypad { grid-template-columns: repeat(5, minmax(40px, 1fr)); gap: 5px; }
+  .sudoku-keypad button { min-height: 38px; }
+  .wordsearch-grid { gap: 2px; }
+  .wordsearch-cell { border-radius: 3px; }
+}

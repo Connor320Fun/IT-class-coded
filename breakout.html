@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Breakout | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Breakout</h1>
+      <p>Launch the ball, move your paddle, and clear every brick. Use the arrow keys or touch controls.</p>
+    </header>
+    <section class="mini-game-panel" aria-label="Breakout game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Score</span><strong id="breakoutScore">0</strong></div>
+        <div class="game-stat"><span>Lives</span><strong id="breakoutLives">3</strong></div>
+        <div class="game-stat"><span>Best</span><strong id="breakoutBest">0</strong></div>
+      </div>
+      <p class="game-message" id="breakoutStatus" aria-live="polite">Press Launch to begin.</p>
+      <canvas class="breakout-canvas" id="breakoutCanvas" width="480" height="320" aria-label="Breakout playfield">
+        Breakout game. Use the paddle controls to bounce the ball.
+      </canvas>
+      <div class="breakout-controls">
+        <button class="filter-chip" type="button" data-breakout-move="left" aria-label="Move paddle left">← Left</button>
+        <button class="game-action" id="breakoutLaunch" type="button">Launch</button>
+        <button class="filter-chip" type="button" data-breakout-move="right" aria-label="Move paddle right">Right →</button>
+      </div>
+      <button class="filter-chip" id="breakoutNewGame" type="button">New game</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="breakout.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solitaire | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app solitaire-app">
+    <header class="mini-game-intro">
+      <h1>Solitaire</h1>
+      <p>Move cards into descending alternating-color stacks. Build each suit from Ace to King.</p>
+    </header>
+    <section class="mini-game-panel" aria-label="Klondike Solitaire">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Moves</span><strong id="solitaireMoves">0</strong></div>
+        <div class="game-stat"><span>Cards left</span><strong id="solitaireStockCount">24</strong></div>
+      </div>
+      <p class="game-message" id="solitaireStatus" aria-live="polite">Choose a card, then choose where to move it.</p>
+      <div class="solitaire-top" id="solitaireTop">
+        <div class="solitaire-pile" data-pile="stock" aria-label="Stock pile"></div>
+        <div class="solitaire-pile" data-pile="waste" aria-label="Waste pile"></div>
+        <div class="solitaire-spacer" aria-hidden="true"></div>
+        <div class="solitaire-pile" data-pile="foundation-0" aria-label="Foundation pile one"></div>
+        <div class="solitaire-pile" data-pile="foundation-1" aria-label="Foundation pile two"></div>
+        <div class="solitaire-pile" data-pile="foundation-2" aria-label="Foundation pile three"></div>
+        <div class="solitaire-pile" data-pile="foundation-3" aria-label="Foundation pile four"></div>
+      </div>
+      <div class="solitaire-tableau" id="solitaireTableau" aria-label="Tableau piles">
+        <div class="solitaire-pile" data-pile="tableau-0"></div>
+        <div class="solitaire-pile" data-pile="tableau-1"></div>
+        <div class="solitaire-pile" data-pile="tableau-2"></div>
+        <div class="solitaire-pile" data-pile="tableau-3"></div>
+        <div class="solitaire-pile" data-pile="tableau-4"></div>
+        <div class="solitaire-pile" data-pile="tableau-5"></div>
+        <div class="solitaire-pile" data-pile="tableau-6"></div>
+      </div>
+      <button class="game-action" id="solitaireNewGame" type="button">New game</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="solitaire.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Word Search | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Word Search</h1>
+      <p>Click the first and last letters of a hidden word. Words can run in any direction.</p>
+    </header>
+    <section class="mini-game-panel wordsearch-panel" aria-label="Word Search puzzle">
+      <p class="game-message" id="wordSearchStatus" aria-live="polite">Find all the words in the grid.</p>
+      <div class="wordsearch-layout">
+        <div class="wordsearch-grid" id="wordSearchGrid" role="grid" aria-label="Letter grid"></div>
+        <aside class="wordsearch-list">
+          <h2>Find these</h2>
+          <ul id="wordSearchWords"></ul>
+          <button class="game-action" id="wordSearchNew" type="button">New puzzle</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="wordsearch.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flappy Bird | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Flappy Bird</h1>
+      <p>Tap, click, or press Space to flap through the pipe gaps.</p>
+    </header>
+    <section class="mini-game-panel flappy-panel" aria-label="Flappy Bird game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Score</span><strong id="flappyScore">0</strong></div>
+        <div class="game-stat"><span>Best</span><strong id="flappyBest">0</strong></div>
+      </div>
+      <p class="game-message" id="flappyStatus" aria-live="polite">Press Start or tap the game to flap.</p>
+      <canvas class="flappy-canvas" id="flappyCanvas" width="360" height="500" aria-label="Flappy Bird playfield">
+        Flap through the gaps between pipes without hitting them.
+      </canvas>
+      <button class="game-action" id="flappyStart" type="button">Start game</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="flappy.js"></script>
+</body>
+</html>
