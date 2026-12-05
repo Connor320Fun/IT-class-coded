@@ -100,7 +100,7 @@ function twMove(dir) {
     twPlayerScoreEl.textContent = twPlayerScore;
     if(!twCanMove()) {
       twGameOver = true;
-      twStatus.textContent = 'ðŸ’€ Game Over!';
+      twStatus.textContent = '💀 Game Over!';
       twAiScore++;
       twAiScoreEl.textContent = twAiScore;
       twLog('Player game over');

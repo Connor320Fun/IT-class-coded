@@ -47,7 +47,7 @@ function rpsPlay(playerMove) {
     rpsDrawScoreEl.textContent = rpsDrawScore;
   }
   rpsHistory.push({player:playerMove,ai:aiMove,result});
-  rpsStatus.textContent = `You: ${playerMove} | AI: ${aiMove} | ${result==='player'?'ðŸŽ‰ You won!':result==='ai'?'ðŸ’€ AI won!':'ðŸ¤ Draw!'}`;
+  rpsStatus.textContent = `You: ${playerMove} | AI: ${aiMove} | ${result==='player'?'🎉 You won!':result==='ai'?'💀 AI won!':'🤝 Draw!'}`;
   rpsLog(`Player played ${playerMove}, AI played ${aiMove} - ${result}`);
 }
 

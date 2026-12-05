@@ -21,7 +21,7 @@
   });
 
   const title = document.createElement('h2');
-  title.textContent = `${gameName} â€” Under development (testers only)`;
+  title.textContent = `${gameName} — Under development (testers only)`;
   title.style.margin = '0 0 12px 0';
 
   const desc = document.createElement('p');

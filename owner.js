@@ -47,7 +47,7 @@
   document.getElementById('ownerKill').addEventListener('click', ()=>{
     if(!confirm('Kill switch will clear localStorage and reload. Continue?')) return;
     localStorage.clear();
-    show('localStorage cleared â€” reloading');
+    show('localStorage cleared — reloading');
     setTimeout(()=>location.reload(),200);
   });
 

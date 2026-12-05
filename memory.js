@@ -5,98 +5,170 @@ window.mmStatus = window.mmStatus || document.getElementById('mmStatus');
 const mmGrid = window.mmGrid;
 const mmNew = window.mmNew;
 const mmStatus = window.mmStatus;
-let symbols = ['ðŸŽ','ðŸŒ','ðŸ‡','ðŸ’','ðŸ“','ðŸ','ðŸ‘','ðŸ¥'];
+const mmPlayerPairsEl = document.getElementById('mmPlayerPairs');
+const mmAiPairsEl = document.getElementById('mmAiPairs');
+let symbols = ['🍎','🍌','🍇','🍒','🍓','🍍','🍑','🥝'];
 let cards = [], revealed = [], matched = new Set();
 let turn = 'player'; // player then ai
 let seen = {}; // memory for AI
-let playerPairs=0, aiPairs=0;
+let playerPairs = 0, aiPairs = 0;
+let first = null;
+let resolving = false;
+let gameOver = false;
+const turnTimers = new Set();
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } }
-function build(){ cards = symbols.concat(symbols); shuffle(cards); revealed = Array(cards.length).fill(false); matched = new Set(); playerPairs=0; aiPairs=0; seen = {}; render(); mmStatus.textContent='Your turn'; turn='player'; }
+function scheduleTurn(callback, delay){
+  const timer = setTimeout(()=>{
+    turnTimers.delete(timer);
+    callback();
+  },delay);
+  turnTimers.add(timer);
+}
+function build(){
+  turnTimers.forEach(clearTimeout);
+  turnTimers.clear();
+  cards = symbols.concat(symbols);
+  shuffle(cards);
+  revealed = Array(cards.length).fill(false);
+  matched = new Set();
+  playerPairs = 0;
+  aiPairs = 0;
+  seen = {};
+  first = null;
+  resolving = false;
+  gameOver = false;
+  turn = 'player';
+  mmPlayerPairsEl.textContent = playerPairs;
+  mmAiPairsEl.textContent = aiPairs;
+  mmStatus.textContent = 'Your turn';
+  render();
+}
 
-function render(){ mmGrid.innerHTML = '';
+function render(){
+  mmGrid.innerHTML = '';
   cards.forEach((s,i)=>{
     const el = document.createElement('div'); el.className='card'; el.dataset.i=i;
     el.textContent = revealed[i]||matched.has(i)? cards[i] : '';
-    el.style.background = matched.has(i)? '#074' : '#0b2';
-    el.addEventListener('click', ()=>{ if(turn!=='player') return; if(matched.has(i)||revealed[i]) return; playerFlip(i); });
+    el.style.background = matched.has(i) ? '#074' : revealed[i] ? '#fff' : '#0b2';
+    el.addEventListener('click', ()=>{ if(turn!=='player'||resolving||gameOver) return; if(matched.has(i)||revealed[i]) return; playerFlip(i); });
     mmGrid.appendChild(el);
   });
 }
 
-let first=null;
 function playerFlip(i){
   revealed[i]=true;
-  // let AI remember what player revealed
   seen[i]=cards[i];
   render();
   if(first===null){
     first=i;
-  } else {
-    // remember the first flip too
-    seen[first]=cards[first];
-    if(cards[first]===cards[i]){
-      matched.add(first);
-      matched.add(i);
-      // matched cards should be removed from AI memory
-      delete seen[first];
-      delete seen[i];
-      playerPairs++;
-      mmStatus.textContent='You found a pair!';
-      render();
-      checkEnd();
-      first=null;
-      return;
-    } else {
-      // keep seen entries so AI can learn from player's reveals
-      setTimeout(()=>{
-        revealed[first]=false;
-        revealed[i]=false;
-        render();
-        turn='ai';
-        mmStatus.textContent='AI thinking...';
-        setTimeout(aiTurn,600);
-      },800);
-    }
-    first=null;
-    checkEnd();
+    return;
   }
+
+  const firstIndex = first;
+  first = null;
+  resolving = true;
+  if(cards[firstIndex]===cards[i]){
+    matched.add(firstIndex);
+    matched.add(i);
+    delete seen[firstIndex];
+    delete seen[i];
+    playerPairs++;
+    mmPlayerPairsEl.textContent = playerPairs;
+    mmStatus.textContent = 'You found a pair! Go again.';
+    render();
+    resolving = false;
+    checkEnd();
+    return;
+  }
+
+  mmStatus.textContent = 'No match. AI turn next.';
+  scheduleTurn(()=>{
+    revealed[firstIndex]=false;
+    revealed[i]=false;
+    render();
+    resolving = false;
+    turn = 'ai';
+    mmStatus.textContent = 'AI thinking...';
+    scheduleTurn(aiTurn,600);
+  },800);
 }
 
-function aiTurn(){ // simple memory based AI
-  // if AI knows a pair, take it
-  for(let a in seen){ for(let b in seen){ if(a!==b && seen[a]===seen[b] && !matched.has(parseInt(a)) && !matched.has(parseInt(b))){ // take this pair
-      matched.add(parseInt(a)); matched.add(parseInt(b));
-      // remove from AI memory
-      delete seen[a]; delete seen[b];
-      aiPairs++; mmStatus.textContent='AI found a pair'; render(); turn='player'; checkEnd(); return; } }}
-  // otherwise reveal two cards randomly (prefer unseen)
-  const candidates = cards.map((_,i)=>i).filter(i=>!matched.has(i) && !revealed[i]);
-  if(candidates.length===0){ turn='player'; return; }
-  const pick = candidates[Math.floor(Math.random()*candidates.length)]; revealed[pick]=true; seen[pick]=cards[pick]; render(); setTimeout(()=>{
-    // try to find match in seen
-    let matchIdx = Object.keys(seen).find(k=>seen[k]===cards[pick] && parseInt(k)!==pick && !matched.has(parseInt(k)));
-    if(matchIdx!==undefined){ // take known match
-      matched.add(pick); matched.add(parseInt(matchIdx));
-      // remove from memory
-      delete seen[pick]; delete seen[matchIdx];
-      aiPairs++; mmStatus.textContent='AI found a match using memory'; render(); turn='player'; checkEnd(); return;
+function aiTurn(){
+  if(gameOver) return;
+  turn = 'ai';
+
+  const knownCards = Object.keys(seen).map(Number).filter(i=>!matched.has(i));
+  for(let i=0;i<knownCards.length;i++){
+    for(let j=i+1;j<knownCards.length;j++){
+      const a = knownCards[i], b = knownCards[j];
+      if(seen[a]===seen[b]){
+        matched.add(a);
+        matched.add(b);
+        delete seen[a];
+        delete seen[b];
+        aiPairs++;
+        mmAiPairsEl.textContent = aiPairs;
+        mmStatus.textContent = 'AI found a pair using memory. AI goes again.';
+        render();
+        if(!checkEnd()) scheduleTurn(aiTurn,600);
+        return;
+      }
     }
-    // pick second random
-    const rem = candidates.filter(x=>x!==pick);
-    if(rem.length===0){ revealed[pick]=false; render(); turn='player'; return; }
-    const pick2 = rem[Math.floor(Math.random()*rem.length)]; revealed[pick2]=true; seen[pick2]=cards[pick2]; render(); setTimeout(()=>{
-      if(cards[pick]===cards[pick2]){ matched.add(pick); matched.add(pick2);
-          // remove matched from memory
-          delete seen[pick]; delete seen[pick2];
-          aiPairs++; mmStatus.textContent='AI lucked a pair';
-        } else { revealed[pick]=false; revealed[pick2]=false; mmStatus.textContent='AI did not match'; }
-        render(); turn='player'; checkEnd();
-      },700);
+  }
+
+  const candidates = cards.map((_,i)=>i).filter(i=>!matched.has(i)&&!revealed[i]);
+  if(candidates.length < 2){
+    turn = 'player';
+    return;
+  }
+
+  const pick = candidates[Math.floor(Math.random()*candidates.length)];
+  revealed[pick] = true;
+  seen[pick] = cards[pick];
+  render();
+  scheduleTurn(()=>{
+    const knownMatch = Object.keys(seen).map(Number).find(i=>i!==pick&&!matched.has(i)&&seen[i]===cards[pick]);
+    const remaining = candidates.filter(i=>i!==pick);
+    const unseen = remaining.filter(i=>seen[i]===undefined);
+    const options = unseen.length ? unseen : remaining;
+    const pick2 = knownMatch === undefined
+      ? options[Math.floor(Math.random()*options.length)]
+      : knownMatch;
+    revealed[pick2] = true;
+    seen[pick2] = cards[pick2];
+    render();
+    scheduleTurn(()=>{
+      if(cards[pick]===cards[pick2]){
+        matched.add(pick);
+        matched.add(pick2);
+        delete seen[pick];
+        delete seen[pick2];
+        aiPairs++;
+        mmAiPairsEl.textContent = aiPairs;
+        mmStatus.textContent = 'AI found a pair. AI goes again.';
+        render();
+        if(!checkEnd()) scheduleTurn(aiTurn,600);
+        return;
+      }
+
+      revealed[pick] = false;
+      revealed[pick2] = false;
+      render();
+      turn = 'player';
+      mmStatus.textContent = 'AI missed. Your turn.';
+    },700);
   },700);
 }
 
-function checkEnd(){ if(matched.size===cards.length){ if(playerPairs>aiPairs) mmStatus.textContent='You win the match'; else if(aiPairs>playerPairs) mmStatus.textContent='AI wins the match'; else mmStatus.textContent='Draw'; } }
+function checkEnd(){
+  if(matched.size!==cards.length) return false;
+  gameOver = true;
+  if(playerPairs>aiPairs) mmStatus.textContent='You win the match';
+  else if(aiPairs>playerPairs) mmStatus.textContent='AI wins the match';
+  else mmStatus.textContent='Draw';
+  return true;
+}
 
 mmNew.addEventListener('click', ()=>{ build(); });
 build();

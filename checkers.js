@@ -34,7 +34,7 @@ function renderChBoard(){
       cell.className='checker-cell';
       cell.dataset.r=r; cell.dataset.c=c;
       const v=chBoard[r][c];
-      cell.textContent = v? (v==='r'?'â—':'â—‹') : '';
+      cell.textContent = v? (v==='r'?'●':'○') : '';
       if (chSelected && chSelected.r==r && chSelected.c==c) cell.style.outline='2px solid #f59e0b';
       cell.addEventListener('click', ()=> onCellClick(r,c));
       chBoardEl.appendChild(cell);
