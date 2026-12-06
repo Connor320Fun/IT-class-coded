@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1220" />
-  <title>Pixel Arcade V6 | Pick a game</title>
+  <title>Pixel Arcade V1 | Pick a game</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <nav class="nav arcade-nav" aria-label="Main navigation">
-    <a class="nav-brand" href="index.html"><span>Pixel Arcade</span><span class="version-tag">V6</span></a>
+    <a class="nav-brand" href="index.html"><span>Pixel Arcade</span><span class="version-tag">V1</span></a>
     <a href="#gameLibrary">All games</a>
     <a href="tictactoe.html">Tic-Tac-Toe</a>
     <a href="reaction.html">Reaction Time</a>
@@ -46,7 +46,7 @@
           <p class="eyebrow">THE COLLECTION</p>
           <h2 id="libraryTitle">Find your next game</h2>
         </div>
-        <span class="game-count" id="gameCount">30 games</span>
+        <span class="game-count" id="gameCount">36 games</span>
       </div>
 
       <div class="library-tools">
@@ -118,6 +118,12 @@
         <a class="game-card" href="peg-solitaire.html" data-category="puzzle" data-name="peg solitaire">
           <span class="game-icon icon-blue">●</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Peg Solitaire</strong><span>Jump pegs until only one remains.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
         </a>
+        <a class="game-card" href="15-puzzle.html" data-category="puzzle" data-name="15 puzzle sliding tiles">
+          <span class="game-icon icon-cyan">15</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>15 Puzzle</strong><span>Slide the tiles back into order.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="color-flood.html" data-category="puzzle" data-name="color flood">
+          <span class="game-icon icon-pink">◩</span><span class="game-card-copy"><span class="game-category">PUZZLE</span><strong>Color Flood</strong><span>Fill the board before you run out of turns.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
         <a class="game-card" href="snake.html" data-category="arcade" data-name="snake">
           <span class="game-icon icon-green">↗</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Snake</strong><span>Grow longer. Avoid yourself.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
         </a>
@@ -148,6 +154,18 @@
         <a class="game-card" href="flappy.html" data-category="arcade" data-name="flappy bird">
           <span class="game-icon icon-yellow">●</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Flappy Bird</strong><span>Flap through the gaps without crashing.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
         </a>
+        <a class="game-card" href="pinball.html" data-category="arcade" data-name="pinball">
+          <span class="game-icon icon-violet">●</span><span class="game-card-copy"><span class="game-category">ARCADE</span><strong>Pinball</strong><span>Keep the ball in play and rack up points.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="reversi.html" data-category="strategy" data-name="reversi othello">
+          <span class="game-icon icon-green">◉</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Reversi</strong><span>Flip discs and control the board against AI.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="dots-and-boxes.html" data-category="strategy" data-name="dots and boxes">
+          <span class="game-icon icon-orange">□</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Dots and Boxes</strong><span>Claim squares before the computer does.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="game-card" href="mancala.html" data-category="strategy" data-name="mancala kalah">
+          <span class="game-icon icon-yellow">●</span><span class="game-card-copy"><span class="game-category">STRATEGY</span><strong>Mancala</strong><span>Sow seeds and outscore the computer.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
+        </a>
         <a class="game-card" href="blackjack.html" data-category="cards" data-name="blackjack">
           <span class="game-icon icon-green">21</span><span class="game-card-copy"><span class="game-category">CARD GAME</span><strong>Blackjack</strong><span>Get close to 21 without going over.</span></span><span class="game-arrow" aria-hidden="true">↗</span>
         </a>
@@ -157,9 +175,8 @@
       </div>
       <p class="empty-games hidden" id="emptyGames">No games match that search. Try another title.</p>
     </section>
-    <footer class="arcade-footer">Pixel Arcade · V6 · Pick a favorite and play again.</footer>
+    <footer class="arcade-footer">Pixel Arcade · V1 · Pick a favorite and play again.</footer>
   </main>
-  <script src="auth.js"></script>
   <script src="arcade.js"></script>
 </body>
 </html>

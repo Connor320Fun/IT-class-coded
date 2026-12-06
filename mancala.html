@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mancala vs Computer | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation"><a class="nav-home-link" href="index.html">← Arcade Home</a></nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Mancala</h1>
+      <p>Sow seeds around the board, capture your opponent's seeds, and finish with the bigger store.</p>
+    </header>
+    <section class="mini-game-panel mancala-panel" aria-label="Mancala game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>You</span><strong id="mancalaPlayerStore">0</strong></div>
+        <div class="game-stat"><span>Computer</span><strong id="mancalaAiStore">0</strong></div>
+      </div>
+      <p class="game-message" id="mancalaStatus" aria-live="polite">Choose one of your pits to sow its seeds.</p>
+      <div class="mancala-board" id="mancalaBoard" aria-label="Mancala board"></div>
+      <button class="game-action" id="mancalaNew" type="button">New game</button>
+    </section>
+  </main>
+  <script src="mancala.js"></script>
+</body>
+</html>

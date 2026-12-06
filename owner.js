@@ -11,7 +11,7 @@
   const broadcastCount = document.getElementById('ownerBroadcastCount');
   const importFile = document.getElementById('ownerImportFile');
   const importFileLimit = 1024 * 1024;
-  const unlockFlags = new Set(['owner_unlocked', 'dev_unlocked']);
+  const unlockFlags = new Set(['owner_unlocked']);
 
   function show(message) {
     output.textContent = message;

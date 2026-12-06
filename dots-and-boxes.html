@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dots and Boxes vs Computer | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation"><a class="nav-home-link" href="index.html">← Arcade Home</a></nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Dots and Boxes</h1>
+      <p>Draw an edge between two dots. Complete a square to claim it and take another turn.</p>
+    </header>
+    <section class="mini-game-panel dots-panel" aria-label="Dots and Boxes game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>You</span><strong id="dotsPlayerScore">0</strong></div>
+        <div class="game-stat"><span>Computer</span><strong id="dotsAiScore">0</strong></div>
+      </div>
+      <p class="game-message" id="dotsStatus" aria-live="polite">Your turn. Select any unmarked edge.</p>
+      <div class="dots-board" id="dotsBoard" role="grid" aria-label="Dots and Boxes board"></div>
+      <button class="game-action" id="dotsNew" type="button">New game</button>
+    </section>
+  </main>
+  <script src="dots-and-boxes.js"></script>
+</body>
+</html>
