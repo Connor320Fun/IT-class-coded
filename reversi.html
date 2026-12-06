@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reversi vs Computer | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation"><a class="nav-home-link" href="index.html">← Arcade Home</a></nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Reversi</h1>
+      <p>Place a disc to trap and flip your opponent's discs. You play black; the computer plays white.</p>
+    </header>
+    <section class="mini-game-panel reversi-panel" aria-label="Reversi game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>You · Black</span><strong id="reversiPlayerScore">2</strong></div>
+        <div class="game-stat"><span>Computer · White</span><strong id="reversiAiScore">2</strong></div>
+      </div>
+      <p class="game-message" id="reversiStatus" aria-live="polite">Your turn. Legal moves are highlighted.</p>
+      <div class="reversi-board" id="reversiBoard" role="grid" aria-label="Reversi board"></div>
+      <button class="game-action" id="reversiNew" type="button">New game</button>
+    </section>
+  </main>
+  <script src="reversi.js"></script>
+</body>
+</html>

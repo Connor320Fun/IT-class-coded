@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Color Flood | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation"><a class="nav-home-link" href="index.html">← Arcade Home</a></nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Color Flood</h1>
+      <p>Choose colors to spread your top-left region across the whole board before your turns run out.</p>
+    </header>
+    <section class="mini-game-panel flood-panel" aria-label="Color Flood game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Turns</span><strong><span id="floodMoves">0</span> / <span id="floodLimit">30</span></strong></div>
+        <div class="game-stat"><span>Tiles filled</span><strong id="floodFilled">1</strong></div>
+      </div>
+      <p class="game-message" id="floodStatus" aria-live="polite">Pick a color to grow your territory.</p>
+      <div class="flood-board" id="floodBoard" role="grid" aria-label="Color Flood board"></div>
+      <div class="flood-palette" id="floodPalette" role="group" aria-label="Choose a color"></div>
+      <button class="game-action" id="floodNew" type="button">New board</button>
+    </section>
+  </main>
+  <script src="color-flood.js"></script>
+</body>
+</html>
