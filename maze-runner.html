@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maze Runner | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Maze Runner</h1>
+      <p>Find the exit in a new maze. Use the arrow keys or touch controls to move.</p>
+    </header>
+    <section class="mini-game-panel maze-runner-panel" aria-label="Maze Runner game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Moves</span><strong id="mazeRunnerMoves">0</strong></div>
+      </div>
+      <p class="game-message" id="mazeRunnerStatus" aria-live="polite">Find the green exit.</p>
+      <div class="maze-board maze-runner-board" id="mazeRunnerBoard" role="grid" aria-label="Maze"></div>
+      <div class="maze-controls" aria-label="Movement controls">
+        <button type="button" data-maze-move="up" aria-label="Move up">↑</button>
+        <button type="button" data-maze-move="left" aria-label="Move left">←</button>
+        <button type="button" data-maze-move="down" aria-label="Move down">↓</button>
+        <button type="button" data-maze-move="right" aria-label="Move right">→</button>
+      </div>
+      <button class="game-action" id="mazeRunnerNew" type="button">New maze</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="maze-runner.js"></script>
+</body>
+</html>

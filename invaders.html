@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Invaders | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Space Invaders</h1>
+      <p>Move your ship and clear each wave. Use the arrow keys and Space, or the touch controls.</p>
+    </header>
+    <section class="mini-game-panel invaders-panel" aria-label="Space Invaders game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Score</span><strong id="invadersScore">0</strong></div>
+        <div class="game-stat"><span>Lives</span><strong id="invadersLives">3</strong></div>
+        <div class="game-stat"><span>Wave</span><strong id="invadersWave">1</strong></div>
+      </div>
+      <p class="game-message" id="invadersStatus" aria-live="polite">Press Start to play.</p>
+      <canvas class="invaders-canvas" id="invadersCanvas" width="420" height="500" aria-label="Space Invaders playfield"></canvas>
+      <div class="invaders-controls" aria-label="Touch controls">
+        <button class="filter-chip" type="button" data-invaders-control="left">← Move</button>
+        <button class="game-action" type="button" data-invaders-control="fire">Fire</button>
+        <button class="filter-chip" type="button" data-invaders-control="right">Move →</button>
+      </div>
+      <button class="game-action" id="invadersStart" type="button">Start game</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="invaders.js"></script>
+</body>
+</html>

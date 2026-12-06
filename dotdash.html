@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dot Dash | Pixel Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav game-nav" aria-label="Game navigation">
+    <a class="nav-home-link" href="index.html">← Arcade Home</a>
+  </nav>
+  <main class="app mini-game-app">
+    <header class="mini-game-intro">
+      <h1>Dot Dash</h1>
+      <p>Collect every gem in the maze before time runs out. Use the arrow keys or touch controls.</p>
+    </header>
+    <section class="mini-game-panel dotdash-panel" aria-label="Dot Dash game">
+      <div class="game-stat-row">
+        <div class="game-stat"><span>Gems left</span><strong id="dotDashGems">0</strong></div>
+        <div class="game-stat"><span>Time</span><strong id="dotDashTime">90</strong></div>
+      </div>
+      <p class="game-message" id="dotDashStatus" aria-live="polite">Collect all the gems!</p>
+      <div class="maze-board dotdash-board" id="dotDashBoard" role="grid" aria-label="Gem maze"></div>
+      <div class="maze-controls" aria-label="Movement controls">
+        <button type="button" data-dotdash-move="up" aria-label="Move up">↑</button>
+        <button type="button" data-dotdash-move="left" aria-label="Move left">←</button>
+        <button type="button" data-dotdash-move="down" aria-label="Move down">↓</button>
+        <button type="button" data-dotdash-move="right" aria-label="Move right">→</button>
+      </div>
+      <button class="game-action" id="dotDashNew" type="button">New maze</button>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+  <script src="dotdash.js"></script>
+</body>
+</html>
