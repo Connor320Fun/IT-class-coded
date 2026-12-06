@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Owner Control Panel</title>
+  <title>Pixel Arcade V6 | Owner Control Center</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,9 +13,9 @@
 
   <main class="app owner-area">
     <header class="owner-heading">
-      <p class="owner-kicker">PIXEL ARCADE · V5 CONTROL CENTER</p>
-      <h1>Owner Control Panel</h1>
-      <p>Manage local site tools, saved data, and the player broadcast.</p>
+      <p class="owner-kicker">PIXEL ARCADE · V6 CONTROL CENTER</p>
+      <h1>Owner Control Center</h1>
+      <p>Manage the arcade library, saved browser data, and local message drafts.</p>
     </header>
 
     <section id="ownerAuth" class="owner-auth-card" aria-labelledby="ownerAuthTitle">
@@ -26,35 +26,160 @@
         <input id="ownerPassword" type="password" placeholder="Enter owner code" autocomplete="current-password" />
         <button id="ownerUnlock" class="game-action" type="button">Unlock tools</button>
       </div>
+      <p id="ownerAuthStatus" class="owner-auth-status" role="status" aria-live="polite"></p>
     </section>
 
     <section id="ownerContents" class="owner-tools locked hidden" aria-label="Owner tools">
-      <h2 class="owner-tools-title">Site controls</h2>
-      <h3>Owner Actions</h3>
-      <div class="owner-actions">
-        <button id="ownerReload">Reload App</button>
-        <button id="ownerKill">Kill Switch (clear localStorage + reload)</button>
-        <button id="ownerViewLS">View LocalStorage</button>
-        <button id="ownerClearLS">Clear LocalStorage</button>
-        <button id="ownerExportLS">Export LocalStorage</button>
-        <button id="ownerSetBroadcast">Set Broadcast Message</button>
+      <header class="owner-tools-header">
+        <div>
+          <h2 class="owner-tools-title">Control center</h2>
+          <p>Owner tools affect this browser only. This static site has no server-side controls.</p>
+        </div>
+        <span class="owner-status-pill"><span aria-hidden="true"></span> Owner unlocked</span>
+      </header>
+
+      <section class="owner-stats" aria-label="Browser dashboard">
+        <article class="owner-stat-card">
+          <span>Games</span>
+          <strong id="ownerGameCount">30</strong>
+          <small>In the arcade library</small>
+        </article>
+        <article class="owner-stat-card">
+          <span>Saved items</span>
+          <strong id="ownerStorageCount">0</strong>
+          <small>Local browser entries</small>
+        </article>
+        <article class="owner-stat-card">
+          <span>Best scores</span>
+          <strong id="ownerBestCount">0</strong>
+          <small>Arcade records saved here</small>
+        </article>
+        <article class="owner-stat-card">
+          <span>Storage used</span>
+          <strong id="ownerStorageSize">0 B</strong>
+          <small>Approximate local data size</small>
+        </article>
+      </section>
+
+      <div class="owner-dashboard-grid">
+        <section class="owner-card" aria-labelledby="ownerLaunchTitle">
+          <div class="owner-card-heading">
+            <span class="owner-card-icon" aria-hidden="true">↗</span>
+            <div>
+              <h3 id="ownerLaunchTitle">Quick launch</h3>
+              <p>Jump directly into any game.</p>
+            </div>
+          </div>
+          <div class="owner-quick-launch">
+            <label for="ownerGameSelect">Choose a game</label>
+            <select id="ownerGameSelect">
+              <option value="tictactoe.html">Tic-Tac-Toe</option>
+              <option value="connect.html">Connect Four</option>
+              <option value="battleship.html">Battleship</option>
+              <option value="checkers.html">Checkers</option>
+              <option value="chess.html">Chess</option>
+              <option value="mastermind.html">Mastermind</option>
+              <option value="hangman.html">Hangman</option>
+              <option value="minesweeper.html">Minesweeper</option>
+              <option value="2048.html">2048</option>
+              <option value="memory.html">Memory Match</option>
+              <option value="simon.html">Simon Says</option>
+              <option value="wordle.html">Wordle</option>
+              <option value="number.html">Number Guess</option>
+              <option value="sudoku.html">Sudoku</option>
+              <option value="lightsout.html">Lights Out</option>
+              <option value="wordsearch.html">Word Search</option>
+              <option value="maze-runner.html">Maze Runner</option>
+              <option value="peg-solitaire.html">Peg Solitaire</option>
+              <option value="snake.html">Snake</option>
+              <option value="dotdash.html">Dot Dash</option>
+              <option value="pong.html">Pong</option>
+              <option value="rps.html">Rock Paper Scissors</option>
+              <option value="reaction.html">Reaction Time</option>
+              <option value="whack.html">Whack-a-Mole</option>
+              <option value="tetris.html">Tetris</option>
+              <option value="breakout.html">Breakout</option>
+              <option value="invaders.html">Space Invaders</option>
+              <option value="flappy.html">Flappy Bird</option>
+              <option value="blackjack.html">Blackjack</option>
+              <option value="solitaire.html">Solitaire</option>
+            </select>
+            <button id="ownerOpenGame" class="game-action" type="button">Open game</button>
+            <a class="owner-secondary-link" href="index.html">Open arcade home</a>
+          </div>
+        </section>
+
+        <section class="owner-card" aria-labelledby="ownerScoresTitle">
+          <div class="owner-card-heading">
+            <span class="owner-card-icon" aria-hidden="true">★</span>
+            <div>
+              <h3 id="ownerScoresTitle">Score controls</h3>
+              <p>Manage high scores saved in this browser.</p>
+            </div>
+          </div>
+          <div class="owner-score-control">
+            <p>Reset only Pixel Arcade best-score records. Other saved settings and game data stay untouched.</p>
+            <button id="ownerClearScores" class="owner-danger-button" type="button">Clear arcade best scores</button>
+          </div>
+        </section>
+
+        <section class="owner-card owner-message-card" aria-labelledby="ownerBroadcastTitle">
+          <div class="owner-card-heading">
+            <span class="owner-card-icon" aria-hidden="true">✉</span>
+            <div>
+              <h3 id="ownerBroadcastTitle">Message preview</h3>
+              <p>Draft a message stored only in this browser.</p>
+            </div>
+          </div>
+          <p class="owner-local-warning">A local message cannot be broadcast to other visitors without a server.</p>
+          <label for="ownerBroadcastText">Message <span id="ownerBroadcastCount">0/160</span></label>
+          <textarea id="ownerBroadcastText" maxlength="160" rows="3" placeholder="Write a short message..."></textarea>
+          <div class="owner-message-preview">
+            <strong>Preview</strong>
+            <p id="ownerBroadcastPreview">No message set.</p>
+          </div>
+          <div class="owner-card-actions">
+            <button id="ownerSaveBroadcast" type="button">Save message</button>
+            <button id="ownerSetBroadcast" type="button">Load saved message</button>
+            <button id="ownerClearBroadcast" type="button">Clear message</button>
+          </div>
+        </section>
+
+        <section class="owner-card" aria-labelledby="ownerDataTitle">
+          <div class="owner-card-heading">
+            <span class="owner-card-icon" aria-hidden="true">▣</span>
+            <div>
+              <h3 id="ownerDataTitle">Data tools</h3>
+              <p>Inspect, back up, or restore local arcade data.</p>
+            </div>
+          </div>
+          <div class="owner-card-actions owner-data-actions">
+            <button id="ownerViewLS" type="button">View local data</button>
+            <button id="ownerExportLS" type="button">Download backup</button>
+            <button id="ownerImportLS" type="button">Restore backup</button>
+            <input id="ownerImportFile" type="file" accept="application/json,.json" hidden />
+            <button id="ownerReload" type="button">Reload this page</button>
+          </div>
+          <p class="owner-data-note">Restoring a backup merges saved keys. It does not import owner or developer unlock flags.</p>
+          <output id="ownerOutput" class="owner-output" aria-live="polite">Ready.</output>
+        </section>
       </div>
 
-      <h3>Owner Output</h3>
-      <output id="ownerOutput" class="owner-output" aria-live="polite">No output yet.</output>
+      <section class="owner-danger-zone" aria-labelledby="ownerDangerTitle">
+        <div>
+          <h3 id="ownerDangerTitle">Danger zone</h3>
+          <p>These actions remove local browser data and may lock you out of this panel.</p>
+        </div>
+        <div class="owner-card-actions">
+          <button id="ownerClearLS" class="owner-danger-button" type="button">Clear all local data</button>
+          <button id="ownerKill" class="owner-danger-button" type="button">Emergency reset and reload</button>
+        </div>
+      </section>
 
-      <h3>Utilities</h3>
-      <div class="owner-broadcast">
-        <label for="ownerBroadcastText">Broadcast message</label>
-        <p>Saved locally in this browser as <code>owner_broadcast</code>.</p>
-        <input id="ownerBroadcastText" />
-        <button id="ownerSaveBroadcast">Save broadcast</button>
-        <button id="ownerClearBroadcast">Clear broadcast</button>
-      </div>
-
-      <div class="owner-lock-row">
-        <button id="ownerLock" type="button">Lock owner tools</button>
-      </div>
+      <footer class="owner-tools-footer">
+        <button id="ownerRefresh" class="owner-secondary-button" type="button">Refresh dashboard</button>
+        <button id="ownerLock" class="owner-lock-button" type="button">Lock owner tools</button>
+      </footer>
     </section>
   </main>
 
