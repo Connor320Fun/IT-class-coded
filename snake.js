@@ -176,7 +176,7 @@ function snNew() {
   snAiDir = 'left';
   snGameOver = false;
   snGameRunning = true;
-  snStatus.textContent = 'Use arrow keys to move!';
+  snStatus.textContent = 'Use arrow keys, swipe, or the direction buttons to steer.';
   renderSn();
 
   // Start update loop immediately, and loop continues via setTimeout in snUpdateLoop.
@@ -184,12 +184,39 @@ function snNew() {
 }
 
 snNewGameBtn && snNewGameBtn.addEventListener('click', snNew);
-document.addEventListener('keydown', (e)=>{
-  if(e.key==='ArrowRight'&&snPlayerDir!=='left') snPlayerNextDir='right';
-  if(e.key==='ArrowLeft'&&snPlayerDir!=='right') snPlayerNextDir='left';
-  if(e.key==='ArrowUp'&&snPlayerDir!=='down') snPlayerNextDir='up';
-  if(e.key==='ArrowDown'&&snPlayerDir!=='up') snPlayerNextDir='down';
+function setSnakeDirection(direction) {
+  if (snGameOver || !snGameRunning) return;
+  if (direction === 'right' && snPlayerDir !== 'left') snPlayerNextDir = direction;
+  if (direction === 'left' && snPlayerDir !== 'right') snPlayerNextDir = direction;
+  if (direction === 'up' && snPlayerDir !== 'down') snPlayerNextDir = direction;
+  if (direction === 'down' && snPlayerDir !== 'up') snPlayerNextDir = direction;
+}
+
+const snakeDirections = { ArrowRight: 'right', ArrowLeft: 'left', ArrowUp: 'up', ArrowDown: 'down' };
+document.addEventListener('keydown', event => {
+  const direction = snakeDirections[event.key];
+  if (!direction || (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+  event.preventDefault();
+  setSnakeDirection(direction);
 });
+document.querySelectorAll('[data-snake-direction]').forEach(button =>
+  button.addEventListener('click', () => setSnakeDirection(button.dataset.snakeDirection)));
+
+let snakePointerStart = null;
+snBoardEl.addEventListener('pointerdown', event => {
+  snakePointerStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+  snBoardEl.setPointerCapture(event.pointerId);
+});
+snBoardEl.addEventListener('pointerup', event => {
+  if (!snakePointerStart || snakePointerStart.pointerId !== event.pointerId) return;
+  const dx = event.clientX - snakePointerStart.x;
+  const dy = event.clientY - snakePointerStart.y;
+  snakePointerStart = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+  setSnakeDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+});
+['pointercancel', 'lostpointercapture'].forEach(type =>
+  snBoardEl.addEventListener(type, () => { snakePointerStart = null; }));
 
 // Admin Panel
 const snAdminBtn = document.getElementById('snAdminBtn');

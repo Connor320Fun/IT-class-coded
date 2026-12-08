@@ -161,12 +161,18 @@ function startPinball() {
   pinballLaunchBtn.textContent = 'Launch ball';
 }
 
-document.getElementById('pinballLeft').addEventListener('pointerdown', () => setPinballFlipper('left', true));
-['pointerup', 'pointerleave', 'pointercancel'].forEach(type =>
-  document.getElementById('pinballLeft').addEventListener(type, () => setPinballFlipper('left', false)));
-document.getElementById('pinballRight').addEventListener('pointerdown', () => setPinballFlipper('right', true));
-['pointerup', 'pointerleave', 'pointercancel'].forEach(type =>
-  document.getElementById('pinballRight').addEventListener(type, () => setPinballFlipper('right', false)));
+function bindPinballFlipper(side) {
+  const button = document.getElementById(side === 'left' ? 'pinballLeft' : 'pinballRight');
+  button.addEventListener('pointerdown', event => {
+    button.setPointerCapture(event.pointerId);
+    setPinballFlipper(side, true);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
+    button.addEventListener(type, () => setPinballFlipper(side, false)));
+}
+
+bindPinballFlipper('left');
+bindPinballFlipper('right');
 pinballLaunchBtn.addEventListener('click', pinballServe);
 pinballNewBtn.addEventListener('click', startPinball);
 document.addEventListener('keydown', event => {
@@ -177,6 +183,10 @@ document.addEventListener('keydown', event => {
 document.addEventListener('keyup', event => {
   if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') setPinballFlipper('left', false);
   if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd') setPinballFlipper('right', false);
+});
+window.addEventListener('blur', () => {
+  pinballFlippers.left = false;
+  pinballFlippers.right = false;
 });
 
 pinballFrame();

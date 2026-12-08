@@ -40,6 +40,28 @@
       </div>
     </section>
 
+    <section class="home-game-section" id="favoriteGames" aria-labelledby="favoriteGamesTitle">
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow">YOUR SHORTLIST</p>
+          <h2 id="favoriteGamesTitle">Favorite games</h2>
+        </div>
+        <span class="game-count" id="favoriteCount">0 games</span>
+      </div>
+      <p class="empty-games" id="emptyFavorites">Star a game below to keep it close by. Favorites are saved in this browser.</p>
+      <div class="game-grid" id="favoritesGrid"></div>
+    </section>
+
+    <section class="home-game-section hidden" id="recentGames" aria-labelledby="recentGamesTitle">
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow">BACK FOR ANOTHER ROUND?</p>
+          <h2 id="recentGamesTitle">Recently played</h2>
+        </div>
+      </div>
+      <div class="game-grid" id="recentGrid"></div>
+    </section>
+
     <section class="game-library" id="gameLibrary" aria-labelledby="libraryTitle">
       <div class="library-heading">
         <div>
@@ -175,6 +197,8 @@
       </div>
       <p class="empty-games hidden" id="emptyGames">No games match that search. Try another title.</p>
     </section>
+    <p class="sr-only" id="activityStatus" role="status" aria-live="polite"></p>
+    <p class="library-notice" id="libraryNotice" role="status" aria-live="polite"></p>
     <footer class="arcade-footer">Pixel Arcade · V1 · Pick a favorite and play again.</footer>
   </main>
   <script src="arcade.js"></script>

@@ -18,6 +18,8 @@ function puzzle15Neighbors(index) {
 }
 
 function renderPuzzle15() {
+  const keepFocus = puzzle15BoardEl.contains(document.activeElement);
+  const focusedIndex = document.activeElement.dataset?.index;
   puzzle15BoardEl.replaceChildren();
   puzzle15Tiles.forEach((value, index) => {
     const tile = document.createElement('button');
@@ -31,6 +33,12 @@ function renderPuzzle15() {
     puzzle15BoardEl.appendChild(tile);
   });
   puzzle15MovesEl.textContent = String(puzzle15Moves);
+  if (keepFocus) {
+    const sameTile = focusedIndex === undefined
+      ? null
+      : puzzle15BoardEl.querySelector(`.puzzle15-tile[data-index="${focusedIndex}"]:not(:disabled)`);
+    (sameTile || puzzle15BoardEl.querySelector('.puzzle15-tile:not(:disabled)') || puzzle15BoardEl).focus();
+  }
 }
 
 function movePuzzle15(index) {

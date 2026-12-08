@@ -30,17 +30,11 @@ function twRender() {
   for(let i=0;i<4;i++) {
     for(let j=0;j<4;j++) {
       const cell = document.createElement('div');
+      cell.className = 'tw-cell';
       const val = twBoard[i][j];
-      cell.style.width='60px';
-      cell.style.height='60px';
       cell.style.background = val===0?'#5a5a5a':val<16?'#d4af37':val<256?'#f4a261':val<512?'#e76f51':val<1024?'#d62828':'#9400d3';
-      cell.style.display='flex';
-      cell.style.alignItems='center';
-      cell.style.justifyContent='center';
-      cell.style.fontSize='24px';
-      cell.style.fontWeight='bold';
-      cell.style.color='white';
-      cell.style.borderRadius='4px';
+      cell.setAttribute('role', 'gridcell');
+      cell.setAttribute('aria-label', val ? String(val) : 'Empty');
       cell.textContent = val===0?'':val;
       twBoardEl.appendChild(cell);
     }
@@ -114,17 +108,36 @@ function twNew() {
   twPlayerScore = 0;
   twGameOver = false;
   twPlayerScoreEl.textContent = 0;
-  twStatus.textContent = 'Use arrow keys to move!';
+  twStatus.textContent = 'Use arrow keys, swipe, or the direction buttons to move blocks.';
   twRender();
 }
 
 twNewGameBtn && twNewGameBtn.addEventListener('click', twNew);
-document.addEventListener('keydown', (e)=>{
-  if(e.key==='ArrowLeft') twMove('left');
-  if(e.key==='ArrowRight') twMove('right');
-  if(e.key==='ArrowUp') twMove('up');
-  if(e.key==='ArrowDown') twMove('down');
+twBoardEl.addEventListener('keydown', event => {
+  const directions = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+  const direction = directions[event.key];
+  if (!direction) return;
+  event.preventDefault();
+  twMove(direction);
 });
+document.querySelectorAll('[data-tw-move]').forEach(button =>
+  button.addEventListener('click', () => twMove(button.dataset.twMove)));
+
+let twPointerStart = null;
+twBoardEl.addEventListener('pointerdown', event => {
+  twPointerStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+  twBoardEl.setPointerCapture(event.pointerId);
+});
+twBoardEl.addEventListener('pointerup', event => {
+  if (!twPointerStart || twPointerStart.pointerId !== event.pointerId) return;
+  const dx = event.clientX - twPointerStart.x;
+  const dy = event.clientY - twPointerStart.y;
+  twPointerStart = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  twMove(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+});
+['pointercancel', 'lostpointercapture'].forEach(type =>
+  twBoardEl.addEventListener(type, () => { twPointerStart = null; }));
 
 // Admin Panel
 const twAdminBtn = document.getElementById('twAdminBtn');
