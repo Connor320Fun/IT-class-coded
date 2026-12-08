@@ -35,6 +35,7 @@ function dotsCompletedBy(orientation, row, column) {
 }
 
 function renderDots() {
+  const keepFocus = dotsBoardEl.contains(document.activeElement);
   dotsBoardEl.replaceChildren();
   dotsBoardEl.style.setProperty('--dots-grid-size', String(dotsSide * 2 + 1));
   for (let row = 0; row <= dotsSide * 2; row++) {
@@ -74,6 +75,10 @@ function renderDots() {
   }
   dotsPlayerScoreEl.textContent = String(dotsBoxes.flat().filter(owner => owner === 1).length);
   dotsAiScoreEl.textContent = String(dotsBoxes.flat().filter(owner => owner === -1).length);
+  if (keepFocus) {
+    const focusTarget = dotsBoardEl.querySelector('.dots-edge:not(:disabled)') || dotsBoardEl;
+    requestAnimationFrame(() => focusTarget.focus());
+  }
 }
 
 function makeDotsMove(orientation, row, column, side) {

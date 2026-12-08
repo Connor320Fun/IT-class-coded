@@ -103,6 +103,7 @@ function mancalaChooseAiMove() {
 }
 
 function renderMancala() {
+  const keepFocus = mancalaBoardEl.contains(document.activeElement);
   mancalaBoardEl.replaceChildren();
   mancalaBoardEl.classList.toggle('ai-turn', mancalaTurn === 1);
   const aiStore = document.createElement('div');
@@ -136,6 +137,10 @@ function renderMancala() {
   }
   mancalaPlayerStoreEl.textContent = String(mancalaBoard[6]);
   mancalaAiStoreEl.textContent = String(mancalaBoard[13]);
+  if (keepFocus) {
+    const focusTarget = mancalaBoardEl.querySelector('.player-pit:not(:disabled)') || mancalaBoardEl;
+    requestAnimationFrame(() => focusTarget.focus());
+  }
 }
 
 function finishMancala() {

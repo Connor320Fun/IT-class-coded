@@ -9,6 +9,7 @@ let ball = {x:pgWidth/2,y:pgHeight/2, vx:4, vy:3, r:6};
 let paddleH = 80, paddleW = 10;
 let playerY = (pgHeight-paddleH)/2, aiY = (pgHeight-paddleH)/2;
 let up=false, down=false, running=false;
+let pgPointerActive = false;
 
 function resetBall(){ ball.x=pgWidth/2; ball.y=pgHeight/2; ball.vx = (Math.random()>0.5?1:-1)* (4 + Math.random()*2); ball.vy = (Math.random()*4-2); }
 
@@ -42,11 +43,40 @@ function step(){ if(!running) return; ball.x += ball.vx; ball.y += ball.vy;
 
 function updateScore(){ pgScoreEl.textContent = `${scores.player} : ${scores.ai}`; }
 
-document.addEventListener('keydown', e=>{ if(e.key==='ArrowUp') up=true; if(e.key==='ArrowDown') down=true; });
-document.addEventListener('keyup', e=>{ if(e.key==='ArrowUp') up=false; if(e.key==='ArrowDown') down=false; });
+function pgSetPaddleFromPointer(event) {
+  const bounds = pgCanvas.getBoundingClientRect();
+  const scaleY = pgHeight / bounds.height;
+  playerY = Math.max(0, Math.min(pgHeight - paddleH, (event.clientY - bounds.top) * scaleY - paddleH / 2));
+  if (!running) draw();
+}
+
+pgCanvas.addEventListener('pointerdown', event => {
+  pgPointerActive = true;
+  pgCanvas.setPointerCapture(event.pointerId);
+  pgSetPaddleFromPointer(event);
+});
+pgCanvas.addEventListener('pointermove', event => {
+  if (pgPointerActive) pgSetPaddleFromPointer(event);
+});
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
+  pgCanvas.addEventListener(type, () => { pgPointerActive = false; }));
+
+const pgKeyDirections = { ArrowUp: 'up', ArrowDown: 'down', w: 'up', W: 'up', s: 'down', S: 'down' };
+document.addEventListener('keydown', event => {
+  const direction = pgKeyDirections[event.key];
+  if (!direction || (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+  event.preventDefault();
+  if (direction === 'up') up = true;
+  if (direction === 'down') down = true;
+});
+document.addEventListener('keyup', event => {
+  if (event.key === 'ArrowUp' || event.key.toLowerCase() === 'w') up = false;
+  if (event.key === 'ArrowDown' || event.key.toLowerCase() === 's') down = false;
+});
+window.addEventListener('blur', () => { up = false; down = false; pgPointerActive = false; });
 window.addEventListener('resize', ()=>{ /* keep fixed canvas */ });
 
-pgNew.addEventListener('click', ()=>{ scores={player:0,ai:0}; updateScore(); resetBall(); running=true; requestAnimationFrame(step); });
+pgNew.addEventListener('click', ()=>{ scores={player:0,ai:0}; updateScore(); resetBall(); running=true; document.getElementById('pgStatus').textContent='Game in progress. Use arrow keys, W / S, or drag the playfield to move your paddle.'; draw(); requestAnimationFrame(step); });
 // start auto
 resetBall(); running=false; updateScore();
 

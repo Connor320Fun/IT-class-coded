@@ -47,6 +47,7 @@ function reversiScores() {
 }
 
 function renderReversi() {
+  const keepFocus = reversiBoardEl.contains(document.activeElement);
   reversiBoardEl.replaceChildren();
   const legal = reversiFinished || reversiTurn !== 1 ? [] : reversiMoves(reversiBoard, 1);
   for (let row = 0; row < 8; row++) {
@@ -68,6 +69,10 @@ function renderReversi() {
   const [player, ai] = reversiScores();
   reversiPlayerScoreEl.textContent = String(player);
   reversiAiScoreEl.textContent = String(ai);
+  if (keepFocus) {
+    const focusTarget = reversiBoardEl.querySelector('.reversi-cell:not(:disabled)') || reversiBoardEl;
+    requestAnimationFrame(() => focusTarget.focus());
+  }
 }
 
 function finishReversi() {

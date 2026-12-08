@@ -23,8 +23,14 @@
       <div>AI: <span id="twAiScore">0</span></div>
     </div>
 
-    <div id="twStatus" class="status">Use arrow keys to move blocks</div>
-    <div id="twBoard" style="display:grid; grid-template-columns: repeat(4,60px); gap:8px; justify-content:center; background:#3f3f3f; padding:8px; border-radius:6px;"></div>
+    <div id="twStatus" class="status" aria-live="polite">Use arrow keys, swipe, or the direction buttons to move blocks.</div>
+    <div id="twBoard" class="tw-board" role="application" aria-label="2048 board. Use arrow keys or swipe to move tiles." tabindex="0"></div>
+    <div class="maze-controls" role="group" aria-label="Move tiles">
+      <button type="button" data-tw-move="up" aria-label="Move tiles up">↑</button>
+      <button type="button" data-tw-move="left" aria-label="Move tiles left">←</button>
+      <button type="button" data-tw-move="down" aria-label="Move tiles down">↓</button>
+      <button type="button" data-tw-move="right" aria-label="Move tiles right">→</button>
+    </div>
 
     <!-- Admin -->
     <button id="twAdminBtn" class="admin-btn">Admin Panel</button>

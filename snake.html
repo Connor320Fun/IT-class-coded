@@ -31,8 +31,14 @@
       <div>AI: <span id="snAiScore">0</span></div>
     </div>
 
-    <div id="snStatus" class="status">Press New Game</div>
-    <div id="snBoard" class="sn-board"></div>
+    <div id="snStatus" class="status" aria-live="polite">Press New Game. Use arrow keys, swipe, or the direction buttons to steer.</div>
+    <div id="snBoard" class="sn-board" role="application" aria-label="Snake board. Use arrow keys or swipe to steer." tabindex="0"></div>
+    <div class="maze-controls" role="group" aria-label="Steer snake">
+      <button type="button" data-snake-direction="up" aria-label="Steer up">↑</button>
+      <button type="button" data-snake-direction="left" aria-label="Steer left">←</button>
+      <button type="button" data-snake-direction="down" aria-label="Steer down">↓</button>
+      <button type="button" data-snake-direction="right" aria-label="Steer right">→</button>
+    </div>
 
     <!-- Admin -->
     <button id="snAdminBtn" class="admin-btn">Admin Panel</button>

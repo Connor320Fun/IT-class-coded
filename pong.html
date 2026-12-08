@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     .pong-area{display:flex;flex-direction:column;align-items:center;margin-top:12px}
-    canvas{background:#081227;border:1px solid #fff}
+    canvas{display:block;width:min(100%,640px);height:auto;background:#081227;border:1px solid #fff;touch-action:none}
     .controls{margin:8px}
   </style>
 </head>
@@ -35,10 +35,10 @@
       <div><span id="pgScore">0 : 0</span></div>
     </div>
 
-    <div id="pgStatus" class="status">Press New Game</div>
+    <div id="pgStatus" class="status" aria-live="polite">Press New Game. Use ↑ / ↓ or W / S, or drag the playfield to move your paddle.</div>
 
     <div style="display:flex; justify-content:center; margin-top:12px;">
-      <canvas id="pgCanvas" width="640" height="360"></canvas>
+      <canvas id="pgCanvas" width="640" height="360" tabindex="0" role="application" aria-label="Pong playfield. Use arrow keys, W and S, or drag to move your paddle." aria-describedby="pgStatus"></canvas>
     </div>
 
     <!-- Admin and Owner panels (same markup/styling as other games) -->
