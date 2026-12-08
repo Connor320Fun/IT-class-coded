@@ -71,7 +71,7 @@ function renderReversi() {
   reversiAiScoreEl.textContent = String(ai);
   if (keepFocus) {
     const focusTarget = reversiBoardEl.querySelector('.reversi-cell:not(:disabled)') || reversiBoardEl;
-    requestAnimationFrame(() => focusTarget.focus());
+    setTimeout(() => focusTarget.focus(), 0);
   }
 }
 
@@ -147,7 +147,10 @@ reversiBoardEl.addEventListener('click', event => {
   const row = Number(cell.dataset.row);
   const column = Number(cell.dataset.column);
   const flips = reversiFlips(reversiBoard, row, column, 1);
-  if (flips.length) placeReversiMove({ row, column, flips }, 1);
+  if (flips.length) {
+    cell.focus();
+    placeReversiMove({ row, column, flips }, 1);
+  }
 });
 reversiNewBtn.addEventListener('click', startReversi);
 

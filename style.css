@@ -605,6 +605,19 @@ body { padding-top: 76px; }
 .mini-game-intro { margin-bottom: 24px; text-align: center; }
 .mini-game-intro h1 { margin-bottom: 8px; font-size: clamp(30px, 5vw, 42px); }
 .mini-game-intro p { color: #9ca3af; line-height: 1.6; }
+.game-help-panel {
+  margin: 0 auto 24px;
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid #475569;
+  border-radius: 16px;
+  background: #111827;
+  color: #e5e7eb;
+}
+.game-help-panel h2 { margin-bottom: 14px; color: #f8fafc; font-size: 20px; }
+.game-help-details { display: grid; gap: 12px; }
+.game-help-details > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+.game-help-details dt { color: #c7d2fe; font-size: 16px; font-weight: 800; }
+.game-help-details dd { color: #e5e7eb; font-size: 16px; line-height: 1.65; }
 .mini-game-panel {
   padding: clamp(18px, 4vw, 32px);
   border: 1px solid rgba(148, 163, 184, 0.15);
@@ -1896,6 +1909,7 @@ button.maze-cell { cursor: default; }
 
 @media (max-width: 480px) {
   .simon-board { grid-template-columns: repeat(2, minmax(92px, 1fr)); width: min(100%, 280px); gap: 9px; }
+  .game-help-details > div { grid-template-columns: 1fr; gap: 4px; }
   .maze-board { gap: 1px; padding: 4px; }
   .maze-controls { grid-template-columns: repeat(3, 48px); }
   .lightsout-board { grid-template-columns: repeat(5, minmax(36px, 1fr)); gap: 5px; }

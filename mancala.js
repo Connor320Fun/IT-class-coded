@@ -139,7 +139,7 @@ function renderMancala() {
   mancalaAiStoreEl.textContent = String(mancalaBoard[13]);
   if (keepFocus) {
     const focusTarget = mancalaBoardEl.querySelector('.player-pit:not(:disabled)') || mancalaBoardEl;
-    requestAnimationFrame(() => focusTarget.focus());
+    setTimeout(() => focusTarget.focus(), 0);
   }
 }
 
@@ -190,7 +190,10 @@ function startMancala() {
 
 mancalaBoardEl.addEventListener('click', event => {
   const pit = event.target.closest('.mancala-pit');
-  if (pit && pit.classList.contains('player-pit')) makeMancalaMove(Number(pit.dataset.pit), 0);
+  if (pit && pit.classList.contains('player-pit')) {
+    pit.focus();
+    makeMancalaMove(Number(pit.dataset.pit), 0);
+  }
 });
 mancalaNewBtn.addEventListener('click', startMancala);
 

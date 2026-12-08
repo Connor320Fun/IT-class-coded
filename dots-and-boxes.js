@@ -77,7 +77,7 @@ function renderDots() {
   dotsAiScoreEl.textContent = String(dotsBoxes.flat().filter(owner => owner === -1).length);
   if (keepFocus) {
     const focusTarget = dotsBoardEl.querySelector('.dots-edge:not(:disabled)') || dotsBoardEl;
-    requestAnimationFrame(() => focusTarget.focus());
+    setTimeout(() => focusTarget.focus(), 0);
   }
 }
 
@@ -146,7 +146,10 @@ function startDots() {
 
 dotsBoardEl.addEventListener('click', event => {
   const edge = event.target.closest('.dots-edge');
-  if (edge && dotsTurn === 1) makeDotsMove(edge.dataset.orientation, Number(edge.dataset.row), Number(edge.dataset.column), 1);
+  if (edge && dotsTurn === 1) {
+    edge.focus();
+    makeDotsMove(edge.dataset.orientation, Number(edge.dataset.row), Number(edge.dataset.column), 1);
+  }
 });
 dotsNewBtn.addEventListener('click', startDots);
 
